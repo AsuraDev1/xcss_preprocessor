@@ -1,0 +1,41 @@
+{
+  "name": "xcss-preprocessor",
+  "version": "0.1.0",
+  "description": "Modern CSS Preprocessor",
+  "main": "dist/index.js",
+  "bin": {
+    "xcss": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest --config jest.config.ts",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "example": "ts-node debug-runner.ts examples/simple.xcss -v",
+    "minimal": "ts-node debug-runner.ts examples/minimal.xcss -v",
+    "css-test": "ts-node debug-runner.ts examples/css-test.xcss -v",
+    "example:minify": "ts-node cli-simple.ts examples/example.xcss -m -v",
+    "clean": "del /f /q dist",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "colors": "^1.4.0",
+    "commander": "^11.0.0",
+    "csscolorparser": "^1.0.3",
+    "fast-glob": "^3.3.1",
+    "md5": "^2.3.0",
+    "ohm-js": "^17.1.0",
+    "source-map": "^0.7.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/md5": "^2.3.5",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

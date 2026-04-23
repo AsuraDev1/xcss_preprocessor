@@ -1,0 +1,185 @@
+/$__MODULE__$/
+import {
+    use Math;
+    use Color;
+    use List;
+    use String;
+}
+
+public {
+    // Variables with different types
+    $brand-primary: Color = #3498db;
+    $brand-secondary: Color = #2ecc71;
+    $brand-danger: Color = #e74c3c;
+    
+    $base-font-size = 16px;
+    $base-spacing = 8px;
+    
+    // Lists
+    $breakpoints = [576px, 768px, 992px, 1200px];
+    $heading-sizes = [2rem, 1.75rem, 1.5rem, 1.25rem, 1rem];
+    
+    // JSON-like object
+    $theme = {
+        primary: $brand-primary,
+        secondary: $brand-secondary,
+        danger: $brand-danger,
+        dark: #2c3e50,
+        light: #ecf0f1
+    };
+    
+    // Function
+    define $calc-spacing($multiplier: int = 1) {
+        return $base-spacing * $multiplier;
+    }
+    
+    // Mixin
+    define mixin $responsive($property, $values) {
+        $property: $values[0];
+        
+        for ($i = 1; $i < List.length($breakpoints); $i++) {
+            @media (min-width: $breakpoints[$i - 1]) {
+                $property: $values[$i];
+            }
+        }
+    }
+}
+
+// generator.xcss
+import {
+    $brand-primary,
+    $brand-secondary,
+    $brand-danger,
+    $base-spacing,
+    $calc-spacing,
+    $responsive,
+    $theme
+} from "./comprehensive.xcss" namespace theme;
+
+write {
+    // CSS Reset
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: $base-font-size;
+        line-height: 1.5;
+        color: $theme.dark;
+        background: $theme.light;
+    }
+    
+    // Using the mixin
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $calc-spacing(2);
+        
+        @media (min-width: 768px) {
+            padding: 0 $calc-spacing(4);
+        }
+    }
+    
+    // Buttons with different colors
+    .btn {
+        border: none;
+        border-radius: 4px;
+        padding: $calc-spacing(1) $calc-spacing(2);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &-primary {
+            background: $brand-primary;
+            color: white;
+            
+            &:hover {
+                background: Color.darken($brand-primary, 10%);
+            }
+        }
+        
+        &-secondary {
+            background: $brand-secondary;
+            color: white;
+            
+            &:hover {
+                background: Color.darken($brand-secondary, 10%);
+            }
+        }
+        
+        &-danger {
+            background: $brand-danger;
+            color: white;
+            
+            &:hover {
+                background: Color.darken($brand-danger, 10%);
+            }
+        }
+    }
+    
+    // Loop to generate utility classes
+    $spacing-values = [0, 4, 8, 12, 16, 24, 32, 48, 64];
+    
+    for ($i = 0; $i < List.length($spacing-values); $i++) {
+        $value = $spacing-values[$i];
+        
+        .m-$i { margin: $value + px; }
+        .mt-$i { margin-top: $value + px; }
+        .mr-$i { margin-right: $value + px; }
+        .mb-$i { margin-bottom: $value + px; }
+        .ml-$i { margin-left: $value + px; }
+        
+        .p-$i { padding: $value + px; }
+        .pt-$i { padding-top: $value + px; }
+        .pr-$i { padding-right: $value + px; }
+        .pb-$i { padding-bottom: $value + px; }
+        .pl-$i { padding-left: $value + px; }
+    }
+    
+    // Math operations
+    $column-count = 12;
+    $gutter-width = 30px;
+    
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -($gutter-width / 2);
+        margin-right: -($gutter-width / 2);
+    }
+    
+    for ($i = 1; $i <= $column-count; $i++) {
+        $width = Math.round(($i / $column-count * 100) * 100) / 100;
+        
+        .col-$i {
+            width: $width + %;
+            padding-left: $gutter-width / 2;
+            padding-right: $gutter-width / 2;
+        }
+    }
+    
+    // Error handling example
+    $sqrt-result = Math.sqrt(-16).ok(return).catch($error => {
+        Std.print("Warning: " + $error);
+        return 0;
+    });
+    
+    .debug-box {
+        width: 100px + $sqrt-result;
+        height: 100px;
+        background: yellow;
+    }
+    
+    // String operations
+    $title = "XCSS Demo";
+    $version = "0.1.0";
+    
+    .demo-header::before {
+        content: String.concat($title, " v", $version);
+        display: block;
+        font-weight: bold;
+        color: $brand-primary;
+        margin-bottom: $base-spacing * 2;
+    }
+}

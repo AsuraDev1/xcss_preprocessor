@@ -1,0 +1,10 @@
+public {
+    $color = #3498db;
+}
+write {
+    body {
+        margin: 0;
+        padding: 0;
+        background: $color;
+    }
+}

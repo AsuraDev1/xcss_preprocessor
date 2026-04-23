@@ -1,0 +1,49 @@
+import{
+    use Math;
+    use Color;
+}
+
+public{
+    $primary-color = #3498db;
+    $spacing = 8px;
+    $font-sizes = [12px, 14px, 16px, 18px, 20px];
+    
+    define mixin $button-base($color, $padding = $spacing) {
+        background: $color;;
+        border: none;
+        padding: $padding;
+        color: white;
+        border-radius: 4px;
+        
+        &:hover {
+            background: Color.darken($color, 10);
+        }
+    }
+}
+
+write{
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: $spacing;
+        
+        .header {
+            font-size: $font-sizes[3];
+            color: $primary-color;
+        }
+    }
+    
+    .btn-primary {
+        include $button-base($primary-color, $spacing * 2);
+    }
+    
+    .btn-large {
+        include $button-base($primary-color, $spacing * 3);
+        font-size: $font-sizes[4];
+    }
+    
+    $result = Math.sqrt(16);
+    .debug::before {
+        content: "Square root of 16 is: " + $result;
+    }
+}

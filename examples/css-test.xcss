@@ -1,0 +1,19 @@
+write {
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #333;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+        
+        .header {
+            font-size: 24px;
+            font-weight: bold;
+        }
+    }
+}
